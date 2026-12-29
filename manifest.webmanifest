@@ -1,6 +1,6 @@
 {
-  "name": "Golf Match Tracker RC2",
-  "short_name": "Golf RC2",
+  "name": "Golf Match Tracker RC3",
+  "short_name": "Golf RC3",
   "description": "Offline golf match scoring, handicaps and beer leaderboard",
   "start_url": "./index.html",
   "scope": "./",
