@@ -1,9 +1,7 @@
-Golf Match Tracker — Version 1.0 Release Candidate 1
+Golf Match Tracker — Version 1.0 Release Candidate 2
 
-Based on v2.2.8 Revision 1. For acceptance testing only; do not replace the live production site yet.
+For acceptance testing only. Deploy all nine files to golf-match-tracker-test, not the existing personal repository. Back up existing data on each device first. Keep the repository LICENSE and QR-LICENSE.txt.
 
-Back up existing data on each device. Extract all nine files into a separate test website directory served over HTTPS or localhost. Use a separate browser profile or origin to test first-time startup; existing browser storage is intentionally preserved.
+RC2 uses gmt-test-v1 on the golf-match-tracker-test path and retains gmt-v1 elsewhere. It does not migrate or delete existing data. Offline caches use separate namespaces, and the RC2 worker only reads its own cache and removes obsolete caches in its own namespace. The older production worker may still remove unrelated caches; offline coexistence must be tested. Use a separate browser profile if necessary. RC2 has a distinct installation label; final production naming will be restored at release.
 
-New installations start with two unnamed golfer slots, zero handicap defaults, no scores, no history, no selected matches, and no imported groups. Built-in Gold Mountain courses and default wagers are retained. Enter names and actual handicap indexes before starting a round.
-
-Existing storage key gmt-v1, backup schema 1, QR schema and scoring logic are unchanged. Cache version updated. QR-LICENSE.txt must be retained. Public application license and final release documentation remain to be decided.
+New installations retain the RC1 clean defaults. Scoring, QR and backup formats are unchanged. Refresh or close and reopen the test site after deployment and verify RC2 before entering data. Do not clear shared site storage. Browser/device acceptance testing remains required.
