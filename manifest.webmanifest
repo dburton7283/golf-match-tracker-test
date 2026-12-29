@@ -1,0 +1,24 @@
+{
+  "name": "Golf Match Tracker",
+  "short_name": "Golf Tracker",
+  "description": "Offline golf match scoring, handicaps and beer leaderboard",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f5f7f4",
+  "theme_color": "#124735",
+  "icons": [
+    {
+      "src": "./golf-icon-192-v2.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./golf-icon-512-v2.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
