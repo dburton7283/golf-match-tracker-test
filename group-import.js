@@ -1,3 +1,4 @@
+// Release 1.0.0-rc.4
 // Stage 2: imported groups remain separate from the local scorecard.
 let scanStream=null, scanEpoch=0;
 function stopGroupScan(){scanEpoch++;if(scanStream)scanStream.getTracks().forEach(t=>t.stop());scanStream=null;const stop=el('stopGroupCamera');if(stop)stop.hidden=true;const v=el('groupVideo');if(v){v.srcObject=null;v.hidden=true;}}
@@ -19,7 +20,10 @@ const ctx=groupContext(),mismatch=mismatchMessage(g);if(mismatch)throw Error(mis
 const groups=importedGroups(),old=groups.find(x=>x.groupId===g.groupId);
 if(old&&JSON.stringify({...old,revision:''})===JSON.stringify({...g,revision:''})){await appNotice('Group already imported. No duplicates added.');return;}
 if(old&&Date.parse(g.revision)<=Date.parse(old.revision))throw Error('Older or conflicting revision.');
-if(!await appConfirm((old?'Replace scores for':'Import')+' '+g.people.map(p=>p.name).join(', ')+'? Confirm this is the correct outing. Your local scores will not change.',old?'Replace Group Scores?':'Import Group Scores?'))return;
+const missing=missingScores(g.people),intro=(old?'Replace scores for':'Import')+' '+g.people.map(p=>p.name).join(', ')+'? Confirm this is the correct outing. Your local scores will not change.';
+const title=missing.length?(old?'Replace With Incomplete Group Scores?':'Import Incomplete Group Scores?'):(old?'Replace Group Scores?':'Import Group Scores?');
+const warning=missing.length?'\n\nMissing hole scores:\n'+missing.map(p=>p.name+': '+p.holes.join(', ')).join('\n')+'\n\nCombined results will be provisional until all missing scores are received.':'';
+if(await appDialog(title,intro+warning,[['cancel','Cancel'],['ok',missing.length?'Import Anyway':'Continue']])!=='ok')return;
 if(ctx!==groupContext())throw Error('Local round changed. Try again.');
 state.date=state.date||g.date;
 state.groupImports={context:ctx,groups:old?groups.map(x=>x.groupId===g.groupId?g:x):[...groups,g]};
