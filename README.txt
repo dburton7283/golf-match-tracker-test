@@ -1,64 +1,68 @@
-Golf Match Tracker — Version 1.0 Release Candidate 4 (RC4)
-UAT package — not approved for production.
+Golf Match Tracker — Version 1.0 Release Candidate 5 (RC5)
+January 1, 2027 — UAT package, not approved for production.
 
-DEPLOYMENT / MIGRATION
-1. Back up UAT and DEV data on PC and phone before updating. RC3: Backup tab.
+DEPLOYMENT / FIRST RC4 -> RC5 UPDATE TEST
+1. Keep the validated RC4 ZIP as the rollback/recovery baseline. Use
+   Administration > Backup & Restore > Full Backup on both UAT devices.
+   Keep the UAT phone app OPEN on RC4 with the existing test outing.
 2. Extract this ZIP. Upload all nine individual files to the root of
    dburton7283/golf-match-tracker-test and commit to main.
    Retain the repository's Apache LICENSE and the included QR-LICENSE.txt.
-   Do not upload this candidate to the DEV repository or a production release.
-3. Wait for the GitHub Pages deployment to succeed. Open the UAT URL:
+   Do not upload to the DEV repository or a production release.
+3. Wait for GitHub Pages deployment to succeed. Verify RC5 on the PC:
    https://dburton7283.github.io/golf-match-tracker-test/
-4. PC: refresh. Phone: open the UAT URL while connected; close and reopen
-   the UAT shortcut. Verify header UAT · RC4 and footer:
-   Version 1.0 • RC4 • Scores saved on this device • TEST ENVIRONMENT.
-   If an RC3 worker is still controlling the phone on this first transition,
-   open https://dburton7283.github.io/golf-match-tracker-test/?refresh=RC4
-   in its usual browser, then close and reopen the installed app.
-   Do not clear site storage, uninstall DEV, or start a new round merely
-   to refresh the release. Stop and investigate if RC3 remains.
-5. Once RC4 is loaded, use Check for Updates at the footer if needed.
-   An online launch requests the deployed page rather than always serving
-   the cached page. The worker also checks for updates on launch, on return
-   to the app and on reconnection. If a newer worker is ready during use,
-   choose Reload to Update when ready. Reload preserves saved data.
-   Offline, the worker serves the last successfully installed release.
-   The installed shortcut's label may take time to refresh to Golf UAT.
+4. While the RC4 phone app is still open and online, tap Check for Updates.
+   Wait for the new worker to install. If the app is scrolled to its
+   footer, scroll to the top to see:
+     "A newer version is ready. Your saved scores will be kept."
+   The application must remain on RC4 until the user reloads or reopens.
+   Choose Reload to Update only when ready. Verify header UAT · RC5
+   and footer Version 1.0 • RC5 • Scores saved on this device • TEST ENVIRONMENT.
+5. Verify current scores, imported groups, History, settings and backups.
+   If the update check finishes without discovering a new version, give
+   GitHub Pages time to propagate and retry online. If necessary, close
+   and reopen the app after recording the notification test result.
+   Never clear site storage or reinstall DEV to update UAT.
+6. Run the focused RC5 UAT checklist; explicit approval is required before
+   promoting any release to production.
 
-CHANGES FROM RC3
-- Seven main tabs: Round Setup, Enter Scores, Scorecard, Matches,
-  Leaderboard, Group Sharing, Administration.
-  Administration contains Courses, History, Backup & Restore.
-  Saves to History still navigate to History; existing views and data persist.
-- Score validation: both entry screens accept whole numbers 1–20.
-  Invalid text, negative numbers, decimals and values outside the range
-  display an error and retain the prior score; intentionally blank clears
-  a score. Numeric keyboard on supported devices. Enter commits once.
-- Repeat-nine active hole and scorecard selection: preserve saved session
-  across reload (including Front Nine Twice hole 12 / 3 B).
-- Partial sharing: order Cancel, Review Scorecard, Share Anyway.
-  Recipient sees missing golfer/hole details for both initial imports and
-  replacements and can cancel or explicitly Import Anyway.
-  Existing provisional accounting and group replacement rules remain.
-- Explicit UAT marker in the header and stable Golf UAT manifest name.
-  Versioned offline cache, network-first online navigation, cache-bypassing
-  update check, complete-shell verification, scoped cache cleanup, manual
-  Check for Updates and non-disruptive reload prompt.
+CHANGES FROM RC4
+GMT-020 — Scorecard horizontal scroll position retention.
+  Remembers separate horizontal positions for First 9, Second 9 and All 18,
+  across navigation, refresh, and normal app close/reopen. The combined
+  read-only Scorecard has its own position and retains open/closed state.
+  A new round or a destructive course/format change resets positions;
+  RC4 data upgrades without a scroll preference and begins at the left.
+  Positions are stored as scroll offsets scoped to the current round;
+  a major change in screen orientation/font size or table width may
+  adjust which hole is visible. The browser clamps the saved offset to
+  the available content.
+GMT-021 — Compact match-result tables.
+  Individual and combined summaries label the first column Match, with
+  1st 9, 2nd 9 and Total (9 Holes for a nine-hole round).
+  On mobile the five columns share the available width; name cells can
+  wrap, cell padding is reduced and existing font size and status arrows
+  are maintained. Very narrow screens can still scroll if necessary.
+  Detailed hole-by-hole handicap tables remain unchanged.
+GMT-022 — Prominent provisional-results warning.
+  Individual and combined leaderboards display an amber warning with
+  PROVISIONAL RESULTS and explanatory text until results are complete;
+  existing completed status, match counts and calculation rules remain.
 
-CARRIED FORWARD
-RC3 setup/handicap validation, autosave, History, date/course protection,
-backup/restore, group mismatch/duplicates/cleanup, cross-group matches,
-and provisional results. Scoring formulas and course data unchanged.
-Storage keys gmt-test-v1 and gmt-v1, existing UAT URL, manifest identity,
-backup and QR schema 1 retained. No personal data embedded.
-An online version check cannot force GitHub Pages to deploy new files or
-force an older worker to update while offline. Device UAT is required.
+RC4 FEATURES RETAINED
+Administration consolidation; strict score validation; session resume;
+date/course safeguards; History and full backup/restore; original group
+QR/file import/export, duplicate prevention and incomplete-score warnings;
+cross-group matches; online updates and offline operation.
+The UAT URL, manifest identity, storage keys (gmt-test-v1 / gmt-v1), QR and
+backup schema 1, built-in course settings and all scoring algorithms are
+unchanged. Only optional view preferences have been added. No test rounds
+or personal data are embedded.
 
 VALIDATION
-23 automated app logic scenarios and 4 simulated service worker scenarios
-passed, including RC3 regression. JavaScript syntax checks passed.
-The development workspace's Chromium executable is unavailable, so no
-real-browser, Android, installed shortcut, camera, or offline device test
-was performed. Complete the accompanying RC4 UAT checklist before soft
-production release. Independent scoring/handicap verification remains a
-release gate if not already completed.
+23 carried-forward and 5 new app logic scenarios passed (28 total).
+Four simulated service worker scenarios and a simulated RC4-to-RC5 update
+notification scenario passed. Syntax and ZIP integrity checks passed.
+Actual phone layout, scrolling and migration notification must be tested;
+the Chromium binary is not available in the development workspace.
+RC4 is the tested recovery baseline. RC5 is not yet a production release.
