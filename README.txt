@@ -1,67 +1,67 @@
-Golf Match Tracker — Version 1.0 Release Candidate 6 (RC6)
-January 1, 2027 — UAT package; not approved for production.
+Golf Match Tracker — Version 1.0 Release Candidate 7 (RC7)
+January 1, 2027 — UAT only; not approved for production.
 
-DEPLOYMENT / RC5 -> RC6 UPGRADE
-1. Keep RC5 ZIP as recovery baseline. Make a Full Backup on both test
-   devices (Administration > Backup & Restore). Record current scores,
-   imported groups, and History. Leave the phone running RC5 online.
-2. Extract this ZIP. Upload all nine individual files to the root of
-   dburton7283/golf-match-tracker-test and commit to main.
-   Retain the repository's Apache LICENSE and QR-LICENSE.txt.
-   The two new UAT icon names are intentional; leave the existing icon
-   files in the repository for older home-screen installations.
-   Do not deploy this UAT package to DEV or production.
-3. Wait for GitHub Pages deployment. Check that PC header and footer show
-   RC6 at https://dburton7283.github.io/golf-match-tracker-test/
-4. On the phone still running RC5, select Check for Updates. RC5 still
-   has Reload to Update at the top; use that existing button to upgrade.
-   Alternatively, close and reopen after recording the notification.
-5. Verify the header UAT · RC6 and footer RC6 / TEST ENVIRONMENT.
-   Verify all current scores, imported scores, History, view and settings.
-   Do not clear browser/site storage or uninstall either application.
-6. Use the focused RC6 UAT checklist. The new Update Application button
-   becomes visible only when an actual newer release is ready; it will
-   not appear after a successful check when RC6 is already current.
+DEPLOYMENT AND REAL UPDATE TEST
+1. Keep the RC6 ZIP as recovery baseline. Full Backup both devices.
+   Leave UAT phone OPEN on RC6 online. Retain the incomplete group
+   (Steve hole 1 missing) from the RC6 provisional leaderboard test if
+   possible; record data, settings and current position.
+2. Extract this ZIP. Upload all nine files to the root of
+   dburton7283/golf-match-tracker-test and commit to main. Retain Apache
+   LICENSE, QR-LICENSE.txt and previously installed icon files.
+   Do not upload this package to DEV or production.
+3. Wait for GitHub Pages deployment; verify PC RC7:
+   https://dburton7283.github.io/golf-match-tracker-test/
+4. On the phone still running RC6, tap Check for Updates at the footer.
+   Wait until "New version available. Update when ready." appears.
+   A gold Update Application button should appear beside/below the check
+   button, with the same action at the top. Do NOT scroll to the top;
+   tap the footer action. No forced reload before user choice.
+5. Verify RC7 header/footer, retained local/imported scores, History and
+   settings. Check for Updates again; expect "Your application is up to
+   date." No Update Application button when there is no new release.
+6. If Pages has not propagated, wait/retry online. Record notification
+   behavior before closing and reopening as a fallback. Never clear
+   browser/site storage or uninstall either application. Run the
+   focused RC7 UAT checklist.
 
-CHANGES FROM RC5
-GMT-023 — Update Application wording and direct action from footer.
-  Both the top banner and footer use the same Update Application action.
-  The footer button appears alongside Check for Updates only when a newer
-  controlling service worker is ready. Neither background checking nor
-  notification forces a reload. Explicit user selection blurs any active
-  input, captures scorecard scroll position, saves, and reloads.
-  Ready status remains visible if an update check completes asynchronously
-  or the connection goes offline after a newer version is ready.
-  The new button can be verified end-to-end on the next UAT deployment;
-  the RC5-to-RC6 upgrade uses RC5's previous button.
-GMT-024 — Distinct test application icon.
-  Permanent short name Golf UAT; the icon has a conspicuous gold UAT
-  label. New filenames: golf-uat-icon-192.png and golf-uat-icon-512.png.
-  Both manifest and apple-touch-icon reference the new assets. Launcher
-  metadata may stay cached in an existing Android installation, including
-  the old Golf RC2 name. This does not mean RC6 is not installed.
-  Keep the installed app and data intact; check the in-app release.
-  A new installation can verify the new icon; do not uninstall the
-  existing app for this test. DEV's icon and environment are unchanged.
-GMT-025 — Provisional leaderboard clarification.
-  Missing scores — winnings include only completed 9-hole and 18-hole
-  results. A nine-hole round instead references completed 9-hole results.
-  No changes to match completion, handicap or payout calculations.
+CHANGES FROM RC6
+GMT-026 — Incomplete golfer indicator (local and combined leaderboards).
+  An emphasized amber asterisk appears next to the golfer's name if
+  that golfer has any missing hole score in the selected round format.
+  A legend immediately below the table explains it:
+  "* Missing one or more hole scores."
+  An opponent with all scores entered is not marked, even when that
+  match is provisional. Multiple incomplete golfers are marked
+  independently by unique ID, including duplicate names. Blank unnamed
+  local setup slots are not marked. The asterisk and legend disappear
+  automatically as scores are corrected. No change to calculations,
+  sorting, match completion, archive rules, or underlying data.
+GMT-027 — Explicit update status.
+  Checking for updates…
+  Your application is up to date.
+  New version available. Update when ready.
+  No internet connection. Unable to check for updates.
+  Unable to check for updates. Please try again.
+  Downloading status retained; a ready update notification takes priority.
+  Joining a background check with a manual request shows the outcome.
+  Updates still require the user's choice to reload an open application.
 
-RC5 FEATURES RETAINED
-Compact match summary, separate Scorecard horizontal scroll positions,
-amber provisional warning, consolidated Administration navigation,
-strict score validation, date/course safeguards, History, full backup
-and restore, QR/file sharing and group consolidation, offline operation.
-UAT/DEV storage keys (gmt-test-v1 / gmt-v1), UAT URL, manifest id, scope,
-start_url, group and backup schema 1 remain unchanged. No personal
-scores or test rounds are embedded.
+RETAINED
+RC6's UAT-specific icon and permanent Golf UAT name, two update controls,
+provisional results wording, RC5 compact match tables and scroll retention,
+Administration, History, strict validation, sharing/backup and offline
+operation. Existing launcher metadata may stay cached; in-app release
+header/footer are authoritative for testing. Do not uninstall to force
+an icon change. Storage keys, UAT URL, manifest id and icons, QR/backup
+schema 1, course data and scoring algorithms remain unchanged. No personal
+scores or test records are embedded in this package.
 
-DEVELOPMENT VERIFICATION
-30 simulated app logic scenarios, 4 service worker scenarios and
-4 update notification/action scenarios passed. These include migration
-from actual RC5 serialized state and local/imported scores and History,
-provisional wording for both formats, and no forced reload.
-Icon images at the required dimensions, ZIP integrity and syntax checked.
-Actual mobile layout, Android launcher metadata, and RC6-to-newer update
-interaction require phone UAT. No deployment has been performed here.
+VALIDATION
+34 app logic scenarios, 4 service worker simulations, 5 update
+notification/action scenarios passed. Included RC6-to-RC7 data migration,
+local and imported missing-score indicators, duplicate names, nine-hole
+and repeated-nine modes, completion, status success/failure and no forced
+reload. Syntax, data/scoring source parity, manifest, icons, and ZIP
+integrity verified. Physical phone UAT is still required. No production
+deployment has been performed.
