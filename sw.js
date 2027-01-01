@@ -1,17 +1,17 @@
 // Network-first navigation when online; a complete, versioned offline shell remains available.
-const VERSION='1.0.0-rc.5';
+const VERSION='1.0.0-rc.6';
 const SCOPE=new URL(self.registration.scope);
 const IS_TEST=SCOPE.pathname.split('/').includes('golf-match-tracker-test');
 const PREFIX=IS_TEST?'gmt-isolated-test-':'gmt-isolated-'+encodeURIComponent(SCOPE.pathname)+'-';
-const CACHE=PREFIX+'1-0-0-rc5';
-const FILES=['./','./index.html','./qr-encoder.js','./group-import.js?v=100rc5','./group-import.js','./manifest.webmanifest','./golf-icon-192-v2.png','./golf-icon-512-v2.png'];
+const CACHE=PREFIX+'1-0-0-rc6';
+const FILES=['./','./index.html','./qr-encoder.js','./group-import.js?v=100rc6','./group-import.js','./manifest.webmanifest','./golf-uat-icon-192.png','./golf-uat-icon-512.png'];
 self.addEventListener('install',event=>event.waitUntil((async()=>{
  const cache=await caches.open(CACHE);
  // Bypass HTTP cache when populating the new release's offline shell.
  try{await cache.addAll(FILES.map(path=>new Request(new URL(path,SCOPE),{cache:'reload'})));
  const html=await (await cache.match(new URL('./index.html',SCOPE))).text();
- if(!html.includes('Version 1.0 • RC5 •')||!html.includes('group-import.js?v=100rc5'))throw Error('Incomplete release deployment');
- const group=await (await cache.match(new URL('./group-import.js?v=100rc5',SCOPE))).text();
+ if(!html.includes('Version 1.0 • RC6 •')||!html.includes('group-import.js?v=100rc6'))throw Error('Incomplete release deployment');
+ const group=await (await cache.match(new URL('./group-import.js?v=100rc6',SCOPE))).text();
  if(!group.startsWith('// Release '+VERSION))throw Error('Incomplete group sharing script');
  await self.skipWaiting();}catch(err){await caches.delete(CACHE);throw err;}
 })()));
