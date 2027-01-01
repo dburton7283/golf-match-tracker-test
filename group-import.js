@@ -1,4 +1,4 @@
-// Release 1.0.0-rc.7
+// Release 1.0.0-rc.8
 // Stage 2: imported groups remain separate from the local scorecard.
 let scanStream=null, scanEpoch=0;
 function stopGroupScan(){scanEpoch++;if(scanStream)scanStream.getTracks().forEach(t=>t.stop());scanStream=null;const stop=el('stopGroupCamera');if(stop)stop.hidden=true;const v=el('groupVideo');if(v){v.srcObject=null;v.hidden=true;}}
